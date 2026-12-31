@@ -122,7 +122,7 @@ impl EndReason {
 
     /// The network takes only IPv6 on this APN, as IPv6-only carriers do.
     pub fn ipv4_disallowed(&self) -> bool {
-        self.verbose == Some((2, 208))
+        self.verbose == Some((2, 208)) || self.verbose == Some((6, 51))
     }
 }
 
@@ -177,6 +177,7 @@ impl std::fmt::Display for EndReason {
             (6, 36) => "regular deactivation",
             (6, 38) => "network failure",
             (6, 39) => "the network asked to attach again",
+            (6, 51) => "IPv6 is only allowed on this APN",
             _ => "",
         };
         let kind_name = match kind {
